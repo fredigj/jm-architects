@@ -248,7 +248,7 @@ export default function SelectedWork() {
                                     boxShadow: isExpanded ? '0 40px 80px -20px rgba(0,0,0,0.32)' : 'none'
                                 }}
                                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-                                className={`border transition-colors duration-700 overflow-hidden ${isExpanded ? 'border-foreground bg-background z-20 relative' : 'border-border/80 bg-background z-0'
+                                className={`border border-border transition-colors duration-700 overflow-hidden ${isExpanded ? 'bg-background z-20 relative' : 'bg-background z-0'
                                     }`}
                             >
                                 {/* COMPACT CARD ROW (CLICKABLE HEADER) */}
@@ -287,7 +287,9 @@ export default function SelectedWork() {
                                             <div className="flex items-center justify-end gap-1"><Ruler size={12} /> {project.area}</div>
                                         </div>
                                         <button
-                                            className={`px-5 py-2.5 text-xs font-medium border border-border transition-colors flex items-center gap-2 cursor-pointer ${isExpanded ? 'bg-foreground text-background' : 'bg-background text-foreground hover:bg-border/40'
+                                            className={`px-5 py-2.5 text-xs font-medium border transition-colors flex items-center gap-2 cursor-pointer ${isExpanded
+                                                    ? 'bg-foreground text-background border-foreground'
+                                                    : 'bg-background text-foreground border-border hover:bg-border/40'
                                                 }`}
                                         >
                                             {isExpanded ? 'Close Details ✕' : 'View Details ➔'}

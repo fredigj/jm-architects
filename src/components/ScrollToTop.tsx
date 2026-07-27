@@ -7,15 +7,27 @@ export default function ScrollToTop() {
 
     useEffect(() => {
         const toggleVisibility = () => {
-            if (window.scrollY > 500) {
+            const isScrollLocked = document.body.style.overflow === 'hidden';
+            if (window.scrollY > 500 && !isScrollLocked) {
                 setIsVisible(true);
             } else {
                 setIsVisible(false);
             }
         };
 
+        // Listen for scroll events
         window.addEventListener('scroll', toggleVisibility);
-        return () => window.removeEventListener('scroll', toggleVisibility);
+
+        // MutationObserver to hide button immediately when body scroll is locked by project expansion
+        const observer = new MutationObserver(() => {
+            toggleVisibility();
+        });
+        observer.observe(document.body, { attributes: true, attributeFilter: ['style'] });
+
+        return () => {
+            window.removeEventListener('scroll', toggleVisibility);
+            observer.disconnect();
+        };
     }, []);
 
     const scrollToTop = () => {
