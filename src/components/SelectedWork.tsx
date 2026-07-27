@@ -1,6 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Ruler, ArrowRight, FilePdf, Compass, SquaresFour, CaretLeft, CaretRight, HandGrabbing } from '@phosphor-icons/react';
+import { MapPin, Ruler, ArrowRight, FilePdf, SquaresFour, CaretLeft, CaretRight, HandGrabbing, ArrowUpRight } from '@phosphor-icons/react';
+
+const baseAsset = (path: string) => {
+    if (path.startsWith('http')) return path;
+    const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+    return `${import.meta.env.BASE_URL}${cleanPath}`;
+};
 
 interface Project {
     id: string;
@@ -9,6 +15,8 @@ interface Project {
     status: string;
     typology: string;
     location: string;
+    coordinates: string;
+    locationDescription: string;
     year: string;
     area: string;
     materials: string[];
@@ -16,93 +24,92 @@ interface Project {
     concept: string;
     narrative: string;
     renders: { title: string; image: string; caption: string }[];
-    plans: { title: string; image: string; caption: string }[];
 }
 
 const PROJECTS: Project[] = [
     {
-        id: 'residence-alpha',
-        title: 'Residence Alpha',
-        subtitle: 'Residential Architecture & Interior Execution',
+        id: 'luzaj-towers',
+        title: 'Luzaj Towers',
+        subtitle: 'Mixed-Use Towers & Isuf Luzaj Cultural Exhibition Space',
         status: 'Ongoing / Construction Phase',
-        typology: 'Private Villa',
-        location: 'València, Spain',
+        typology: 'Mixed-Use Towers & Cultural Center',
+        location: 'Vlorë, Albania',
+        coordinates: '40.437857, 19.498076',
+        locationDescription: 'Situated at coordinates 40.437857° N, 19.498076° E in Vlorë, Albania. Luzaj Towers anchors a premier coastal sector, featuring high-end residential and commercial spaces anchored by a dedicated cultural exhibition center honoring Isuf Luzaj.',
         year: '2025 – Present',
-        area: '650 m²',
-        materials: ['Exposed Fair-Face Concrete', 'Navona Travertine', 'Scorched Cedar', 'Triple-Glazed Low-E Glass'],
-        heroImage: 'https://picsum.photos/seed/jm-residence-hero/1600/1000',
-        concept: 'A monolithic concrete structure negotiating steep coastal topography with self-shading microclimates.',
-        narrative: 'Residence Alpha balances raw structural expression with warm interior materiality. Positioned on a steep 35-degree incline, the building is carved directly into the limestone bedrock. The upper pavilion contains living and dining areas bounded by floor-to-ceiling glass, while the cantilevered lower level houses private suites and a recessed infinity water patio.',
+        area: '16,800 m²',
+        materials: ['Exposed Fair-Face Concrete', 'Triple-Glazed Low-E Glass', 'Brushed Bronze Panels', 'Isuf Luzaj Exhibition Gallery', 'Structural Steel Core'],
+        heroImage: baseAsset('/projects/luzaj-tower/renders/render2.webp'),
+        concept: 'A sculpted multi-tower development featuring a dedicated cultural exhibition space for Isuf Luzaj, paired with high-end residential, commercial, and public plazas.',
+        narrative: 'Luzaj Towers synthesizes contemporary architectural tower forms with cultural heritage. At its core, the project houses a state-of-the-art exhibition gallery dedicated to the legacy of Isuf Luzaj, seamlessly integrated with luxury residences, commercial spaces, and elevated public terraces.',
         renders: [
             {
-                title: 'Exterior South Facade Render',
-                image: 'https://picsum.photos/seed/jm-residence-ext/1200/800',
-                caption: 'Cantilevered concrete volumes with integrated thermal break engineering.'
+                title: 'Isuf Luzaj Exhibition Space & Atrium',
+                image: baseAsset('/projects/luzaj-tower/renders/render2.webp'),
+                caption: 'Cultural exhibition gallery dedicated to the artistic and intellectual legacy of Isuf Luzaj.'
             },
             {
-                title: 'Interior Living Pavilion Render',
-                image: 'https://picsum.photos/seed/jm-residence-int/1200/800',
-                caption: 'Flush floor-to-ceiling glazing paired with polished terrazzo and travertine floors.'
+                title: 'Primary Towers Elevation & Entrance',
+                image: baseAsset('/projects/luzaj-tower/renders/render1.webp'),
+                caption: 'Sculpted bronze and glass facade with integrated dynamic solar shading.'
             },
             {
-                title: 'Courtyard & Pool Elevation',
-                image: 'https://picsum.photos/seed/jm-residence-pool/1200/800',
-                caption: 'Recessed subterranean pool patio framing sea horizon.'
-            }
-        ],
-        plans: [
-            {
-                title: 'Level 01 — Site & Ground Floor Plan',
-                image: 'https://picsum.photos/seed/jm-residence-plan1/1200/800',
-                caption: 'Architectural floor plan showing spatial circulation and interior partition walls.'
+                title: 'Mixed-Use Tower Geometry & Facade Details',
+                image: baseAsset('/projects/luzaj-tower/renders/render3.webp'),
+                caption: 'High-performance curtain wall system framing coastal mountain vistas.'
             },
             {
-                title: 'North-South Cross Section',
-                image: 'https://picsum.photos/seed/jm-residence-section/1200/800',
-                caption: 'Structural section detailing rock anchors and cantilevered foundation steel.'
+                title: 'Public Plaza & Pedestrian Circulation',
+                image: baseAsset('/projects/luzaj-tower/renders/render4.webp'),
+                caption: 'Landscaped public square integrating outdoor exhibition areas and cafe terraces.'
+            },
+            {
+                title: 'Panoramic Coastal View & Ambient Illumination',
+                image: baseAsset('/projects/luzaj-tower/renders/render5.webp'),
+                caption: 'Nighttime visual highlighting architectural volume and facade illumination.'
             }
         ]
     },
     {
-        id: 'commercial-beta',
-        title: 'Commercial Beta',
-        subtitle: 'Commercial Headquarters & Adaptive Reuse',
+        id: 'the-egg',
+        title: 'The Egg',
+        subtitle: 'Mixed-Use Complex, Duplexes & Penthouses',
         status: 'Ongoing / Permitting & Foundation',
-        typology: 'Corporate HQ',
-        location: 'Zurich, Switzerland',
+        typology: 'Mixed-Use Architectural Complex',
+        location: 'Tirana, Albania',
+        coordinates: '41.330225, 19.792150',
+        locationDescription: 'Situated at coordinates 41.330225° N, 19.792150° E in central Tirana, Albania. The Egg is an iconic mixed-use landmark combining luxury duplex residences, executive sky penthouses, and premier commercial spaces seamlessly integrated into Tirana’s vibrant urban fabric.',
         year: '2025 – Present',
-        area: '2,400 m²',
-        materials: ['Recycled Structural Steel', 'Raw Jura Limestone', 'Perforated Acoustic Aluminum', 'Glulam Timber Trusses'],
-        heroImage: 'https://picsum.photos/seed/jm-commercial-hero/1600/1000',
-        concept: 'Transforming a 19th-century industrial masonry structure into a net-zero corporate headquarters.',
-        narrative: 'Commercial Beta synthesizes heritage preservation with forward-looking sustainable office design. The project retains the original brick outer envelope while carving out a central four-story glazed atrium that draws natural light deep into subterranean work spaces. Passive ventilation chimneys reduce operational energy demand by over 60%.',
+        area: '18,500 m²',
+        materials: ['Sculpted Glass Facade', 'Duplex Sky Penthouses', 'Brushed Bronze Panels', 'Natural Polish Concrete', 'Glulam Timber Atrium'],
+        heroImage: baseAsset('/projects/the-egg/renders/render1.webp'),
+        concept: 'An iconic elliptical mixed-use complex integrating luxury duplex residences, executive sky penthouses, premier commercial spaces, and a public cultural atrium.',
+        narrative: 'The Egg is a flagship mixed-use landmark development. Sculpted around a central elliptical atrium, the building seamlessly integrates high-end duplex apartments and executive penthouses on upper levels with vibrant retail, dining, and commercial spaces below.',
         renders: [
             {
-                title: 'Street Facing Facade Render',
-                image: 'https://picsum.photos/seed/jm-comm-ext/1200/800',
-                caption: 'Restored brick facade combined with custom bronze curtain wall framing.'
+                title: 'Exterior Elliptical Complex Render',
+                image: baseAsset('/projects/the-egg/renders/render1.webp'),
+                caption: 'Primary ovoid architectural shell framing multi-level residential & commercial terraces.'
             },
             {
-                title: 'Central Atrium & Skylight',
-                image: 'https://picsum.photos/seed/jm-comm-atrium/1200/800',
-                caption: '4-story timber atrium acting as a natural ventilation chimney and social hub.'
+                title: 'Duplex & Executive Penthouse Elevation',
+                image: baseAsset('/projects/the-egg/renders/render2.webp'),
+                caption: 'Upper-level penthouse glazing with panoramic city views and private sky gardens.'
             },
             {
-                title: 'Executive Lounge & Terrace',
-                image: 'https://picsum.photos/seed/jm-comm-lounge/1200/800',
-                caption: 'Rooftop garden terrace with integrated rainwater harvesting system.'
-            }
-        ],
-        plans: [
-            {
-                title: 'Atrium Level Structural Layout',
-                image: 'https://picsum.photos/seed/jm-comm-plan/1200/800',
-                caption: 'Structural floor plan showing steel column grid and central elevator core.'
+                title: 'Central Commercial Atrium',
+                image: baseAsset('/projects/the-egg/renders/render3.webp'),
+                caption: 'Multi-story interior atrium connecting commercial retail, dining, and main lobbies.'
             },
             {
-                title: 'Facade & Solar Insulation Detail',
-                image: 'https://picsum.photos/seed/jm-comm-detail/1200/800',
-                caption: 'Permitting technical detail of triple-glazed acoustic barrier.'
+                title: 'Residential Entrance & Pedestrian Plaza',
+                image: baseAsset('/projects/the-egg/renders/render4.webp'),
+                caption: 'Landscaped public plaza leading to private residential and penthouse lobbies.'
+            },
+            {
+                title: 'Facade Geometry & Ambient Illumination',
+                image: baseAsset('/projects/the-egg/renders/render5.webp'),
+                caption: 'Nighttime exterior rendering highlighting warm architectural facade lighting.'
             }
         ]
     }
@@ -388,33 +395,7 @@ export default function SelectedWork() {
                                                         </div>
                                                     </motion.div>
 
-                                                    {/* CARD 2: MAIN HERO RENDER */}
-                                                    <motion.div
-                                                        initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
-                                                        whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                                                        viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
-                                                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-                                                        className="w-[480px] sm:w-[580px] shrink-0 bg-background border border-border p-4 flex flex-col justify-between shadow-sm group/card"
-                                                    >
-                                                        <div className="aspect-[16/10] w-full bg-border overflow-hidden mb-4 relative">
-                                                            <motion.img
-                                                                src={project.heroImage}
-                                                                alt={project.title}
-                                                                whileHover={{ scale: 1.05 }}
-                                                                transition={{ duration: 0.5 }}
-                                                                className="w-full h-full object-cover pointer-events-none"
-                                                            />
-                                                            <span className="absolute top-3 left-3 bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase font-mono tracking-wider border border-border">
-                                                                Main Visual
-                                                            </span>
-                                                        </div>
-                                                        <div>
-                                                            <h5 className="text-sm font-medium tracking-tight">Primary Site & Form Concept</h5>
-                                                            <p className="text-xs text-subtle font-light mt-1">High-resolution exterior render framing primary spatial orientation.</p>
-                                                        </div>
-                                                    </motion.div>
-
-                                                    {/* CARDS 3+: RENDERS GALLERY */}
+                                                    {/* CARDS 2-5: RENDERS GALLERY (WITHOUT TEXT OVERLAY BADGES) */}
                                                     {project.renders.map((render, i) => (
                                                         <motion.div
                                                             key={`render-${i}`}
@@ -422,7 +403,7 @@ export default function SelectedWork() {
                                                             whileInView={{ opacity: 1, scale: 1, x: 0 }}
                                                             viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
                                                             transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-                                                            className="w-[420px] sm:w-[500px] shrink-0 bg-background border border-border p-4 flex flex-col justify-between shadow-sm group/card"
+                                                            className="w-[440px] sm:w-[540px] shrink-0 bg-background border border-border p-4 flex flex-col justify-between shadow-sm group/card"
                                                         >
                                                             <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-4 relative">
                                                                 <motion.img
@@ -432,9 +413,6 @@ export default function SelectedWork() {
                                                                     transition={{ duration: 0.5 }}
                                                                     className="w-full h-full object-cover pointer-events-none"
                                                                 />
-                                                                <span className="absolute top-3 left-3 bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase font-mono tracking-wider border border-border">
-                                                                    Visualization 0{i + 1}
-                                                                </span>
                                                             </div>
                                                             <div>
                                                                 <h5 className="text-sm font-medium tracking-tight">{render.title}</h5>
@@ -443,36 +421,45 @@ export default function SelectedWork() {
                                                         </motion.div>
                                                     ))}
 
-                                                    {/* CARDS N+: FLOOR PLANS & TECHNICAL DRAWINGS */}
-                                                    {project.plans.map((plan, i) => (
-                                                        <motion.div
-                                                            key={`plan-${i}`}
-                                                            initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
-                                                            whileInView={{ opacity: 1, scale: 1, x: 0 }}
-                                                            viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
-                                                            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-                                                            className="w-[420px] sm:w-[500px] shrink-0 bg-background border border-border p-4 flex flex-col justify-between shadow-sm group/card"
-                                                        >
-                                                            <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-4 relative">
-                                                                <motion.img
-                                                                    src={plan.image}
-                                                                    alt={plan.title}
-                                                                    whileHover={{ scale: 1.05 }}
-                                                                    transition={{ duration: 0.5 }}
-                                                                    className="w-full h-full object-cover mix-blend-multiply opacity-90 pointer-events-none"
-                                                                />
-                                                                <span className="absolute top-3 left-3 bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase font-mono tracking-wider border border-border flex items-center gap-1">
-                                                                    <Compass size={12} /> Technical Plan 0{i + 1}
-                                                                </span>
+                                                    {/* CARD 6: INTERACTIVE GOOGLE MAPS INTEGRATION */}
+                                                    <motion.div
+                                                        initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
+                                                        whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                                                        viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
+                                                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                                                        className="w-[440px] sm:w-[540px] shrink-0 bg-background border border-border p-4 flex flex-col justify-between shadow-sm"
+                                                    >
+                                                        <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-4 relative border border-border/60">
+                                                            <iframe
+                                                                title={`${project.title} Interactive Location Map`}
+                                                                width="100%"
+                                                                height="100%"
+                                                                style={{ border: 0, filter: 'grayscale(0.7) contrast(1.1) invert(0.9) hue-rotate(180deg)' }}
+                                                                loading="lazy"
+                                                                allowFullScreen
+                                                                src={`https://maps.google.com/maps?q=${encodeURIComponent(project.coordinates)}&z=15&output=embed`}
+                                                            />
+                                                            <div className="absolute top-3 left-3 bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase font-mono tracking-wider border border-border flex items-center gap-1">
+                                                                <MapPin size={12} /> {project.coordinates}
                                                             </div>
-                                                            <div>
-                                                                <h5 className="text-sm font-medium tracking-tight">{plan.title}</h5>
-                                                                <p className="text-xs text-subtle font-light mt-1">{plan.caption}</p>
-                                                            </div>
-                                                        </motion.div>
-                                                    ))}
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="text-sm font-medium tracking-tight flex items-center justify-between">
+                                                                <span>{project.location} Site Map</span>
+                                                                <a
+                                                                    href={`https://maps.google.com/?q=${encodeURIComponent(project.coordinates)}`}
+                                                                    target="_blank"
+                                                                    rel="noreferrer"
+                                                                    className="text-xs font-mono text-subtle hover:text-foreground flex items-center gap-1"
+                                                                >
+                                                                    Open Map <ArrowUpRight size={13} />
+                                                                </a>
+                                                            </h5>
+                                                            <p className="text-xs text-subtle font-light mt-1.5 leading-relaxed">{project.locationDescription}</p>
+                                                        </div>
+                                                    </motion.div>
 
-                                                    {/* FINAL CARD: DOWNLOAD PDF BRIEF */}
+                                                    {/* CARD 7 (FINAL): DOWNLOAD PDF BRIEF */}
                                                     <motion.div
                                                         initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
                                                         whileInView={{ opacity: 1, scale: 1, x: 0 }}
@@ -522,44 +509,43 @@ export default function SelectedWork() {
                                                         </div>
                                                     </div>
 
-                                                    {/* MOBILE ITEM 2: HERO VISUAL */}
-                                                    <div className="w-full bg-background border border-border p-3">
-                                                        <div className="aspect-[16/10] w-full bg-border overflow-hidden mb-3 relative">
-                                                            <img src={project.heroImage} alt={project.title} className="w-full h-full object-cover" />
-                                                            <span className="absolute top-2.5 left-2.5 bg-background/90 backdrop-blur-md px-2 py-0.5 text-[9px] uppercase font-mono tracking-wider border border-border">
-                                                                Main Visual
-                                                            </span>
-                                                        </div>
-                                                        <h5 className="text-xs font-medium tracking-tight">Primary Site & Form Concept</h5>
-                                                    </div>
-
                                                     {/* MOBILE RENDERS */}
                                                     {project.renders.map((render, i) => (
                                                         <div key={`m-render-${i}`} className="w-full bg-background border border-border p-3">
                                                             <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-3 relative">
                                                                 <img src={render.image} alt={render.title} className="w-full h-full object-cover" />
-                                                                <span className="absolute top-2.5 left-2.5 bg-background/90 backdrop-blur-md px-2 py-0.5 text-[9px] uppercase font-mono tracking-wider border border-border">
-                                                                    Visualization 0{i + 1}
-                                                                </span>
                                                             </div>
                                                             <h5 className="text-xs font-medium tracking-tight">{render.title}</h5>
                                                             <p className="text-[11px] text-subtle font-light mt-0.5">{render.caption}</p>
                                                         </div>
                                                     ))}
 
-                                                    {/* MOBILE TECHNICAL PLANS */}
-                                                    {project.plans.map((plan, i) => (
-                                                        <div key={`m-plan-${i}`} className="w-full bg-background border border-border p-3">
-                                                            <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-3 relative">
-                                                                <img src={plan.image} alt={plan.title} className="w-full h-full object-cover mix-blend-multiply opacity-90" />
-                                                                <span className="absolute top-2.5 left-2.5 bg-background/90 backdrop-blur-md px-2 py-0.5 text-[9px] uppercase font-mono tracking-wider border border-border flex items-center gap-1">
-                                                                    <Compass size={11} /> Technical Plan 0{i + 1}
-                                                                </span>
-                                                            </div>
-                                                            <h5 className="text-xs font-medium tracking-tight">{plan.title}</h5>
-                                                            <p className="text-[11px] text-subtle font-light mt-0.5">{plan.caption}</p>
+                                                    {/* MOBILE INTERACTIVE MAP CARD */}
+                                                    <div className="w-full bg-background border border-border p-3">
+                                                        <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-3 relative border border-border/60">
+                                                            <iframe
+                                                                title={`${project.title} Mobile Map`}
+                                                                width="100%"
+                                                                height="100%"
+                                                                style={{ border: 0, filter: 'grayscale(0.7) contrast(1.1) invert(0.9) hue-rotate(180deg)' }}
+                                                                loading="lazy"
+                                                                allowFullScreen
+                                                                src={`https://maps.google.com/maps?q=${encodeURIComponent(project.coordinates)}&z=15&output=embed`}
+                                                            />
                                                         </div>
-                                                    ))}
+                                                        <h5 className="text-xs font-medium tracking-tight flex items-center justify-between">
+                                                            <span className="flex items-center gap-1"><MapPin size={14} /> {project.location}</span>
+                                                            <a
+                                                                href={`https://maps.google.com/?q=${encodeURIComponent(project.coordinates)}`}
+                                                                target="_blank"
+                                                                rel="noreferrer"
+                                                                className="text-[11px] font-mono text-subtle hover:text-foreground flex items-center gap-1"
+                                                            >
+                                                                Open Map <ArrowUpRight size={12} />
+                                                            </a>
+                                                        </h5>
+                                                        <p className="text-[11px] text-subtle font-light mt-1">{project.locationDescription}</p>
+                                                    </div>
 
                                                     {/* MOBILE PDF CTA */}
                                                     <div className="w-full bg-foreground text-background border border-foreground p-5">
