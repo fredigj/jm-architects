@@ -35,7 +35,7 @@ const PROJECTS: Project[] = [
         typology: 'Mixed-Use Towers & Cultural Center',
         location: 'Vlorë, Albania',
         coordinates: '40.437857, 19.498076',
-        locationDescription: 'Situated at coordinates 40.437857° N, 19.498076° E in Vlorë, Albania. Luzaj Towers anchors a premier coastal sector, featuring high-end residential and commercial spaces anchored by a dedicated cultural exhibition center honoring Isuf Luzaj.',
+        locationDescription: 'Coastal mixed-use complex in Vlorë featuring luxury residences, commercial spaces, and the Isuf Luzaj exhibition gallery.',
         year: '2025 – Present',
         area: '16,800 m²',
         materials: ['Exposed Fair-Face Concrete', 'Triple-Glazed Low-E Glass', 'Brushed Bronze Panels', 'Isuf Luzaj Exhibition Gallery', 'Structural Steel Core'],
@@ -78,7 +78,7 @@ const PROJECTS: Project[] = [
         typology: 'Mixed-Use Architectural Complex',
         location: 'Tirana, Albania',
         coordinates: '41.330225, 19.792150',
-        locationDescription: 'Situated at coordinates 41.330225° N, 19.792150° E in central Tirana, Albania. The Egg is an iconic mixed-use landmark combining luxury duplex residences, executive sky penthouses, and premier commercial spaces seamlessly integrated into Tirana’s vibrant urban fabric.',
+        locationDescription: 'Iconic mixed-use landmark in Tirana combining duplex residences, sky penthouses, and commercial retail spaces.',
         year: '2025 – Present',
         area: '18,500 m²',
         materials: ['Sculpted Glass Facade', 'Duplex Sky Penthouses', 'Brushed Bronze Panels', 'Natural Polish Concrete', 'Glulam Timber Atrium'],
@@ -395,7 +395,7 @@ export default function SelectedWork() {
                                                         </div>
                                                     </motion.div>
 
-                                                    {/* CARDS 2-5: RENDERS GALLERY (WITHOUT TEXT OVERLAY BADGES) */}
+                                                    {/* CARDS 2-5: RENDERS GALLERY */}
                                                     {project.renders.map((render, i) => (
                                                         <motion.div
                                                             key={`render-${i}`}
@@ -455,7 +455,6 @@ export default function SelectedWork() {
                                                                     Open Map <ArrowUpRight size={13} />
                                                                 </a>
                                                             </h5>
-                                                            <p className="text-xs text-subtle font-light mt-1.5 leading-relaxed">{project.locationDescription}</p>
                                                         </div>
                                                     </motion.div>
 
@@ -483,9 +482,8 @@ export default function SelectedWork() {
                                                     </motion.div>
                                                 </div>
 
-                                                {/* MOBILE VERTICAL STACKED STREAM (RESPONSIVE FOR PHONES & SMALL TABLETS) */}
+                                                {/* MOBILE VERTICAL STACKED STREAM */}
                                                 <div className="flex md:hidden flex-col gap-6 pt-2">
-                                                    {/* MOBILE ITEM 1: BRIEF */}
                                                     <div className="w-full bg-background border border-border p-5">
                                                         <div className="text-[10px] uppercase tracking-wider font-mono text-subtle mb-1.5">Project Brief</div>
                                                         <h4 className="text-lg font-medium tracking-tight mb-2">Spatial Concept</h4>
@@ -509,7 +507,6 @@ export default function SelectedWork() {
                                                         </div>
                                                     </div>
 
-                                                    {/* MOBILE RENDERS */}
                                                     {project.renders.map((render, i) => (
                                                         <div key={`m-render-${i}`} className="w-full bg-background border border-border p-3">
                                                             <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-3 relative">
@@ -520,7 +517,6 @@ export default function SelectedWork() {
                                                         </div>
                                                     ))}
 
-                                                    {/* MOBILE INTERACTIVE MAP CARD */}
                                                     <div className="w-full bg-background border border-border p-3">
                                                         <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-3 relative border border-border/60">
                                                             <iframe
@@ -544,10 +540,8 @@ export default function SelectedWork() {
                                                                 Open Map <ArrowUpRight size={12} />
                                                             </a>
                                                         </h5>
-                                                        <p className="text-[11px] text-subtle font-light mt-1">{project.locationDescription}</p>
                                                     </div>
 
-                                                    {/* MOBILE PDF CTA */}
                                                     <div className="w-full bg-foreground text-background border border-foreground p-5">
                                                         <div className="text-[9px] uppercase tracking-wider font-mono text-background/70 mb-1.5">Technical Dossier</div>
                                                         <h4 className="text-base font-medium tracking-tight mb-2">Download Presentation PDF</h4>

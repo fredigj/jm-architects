@@ -12,7 +12,7 @@ export default function Expertise() {
     };
 
     return (
-        <section id="expertise" className="px-6 lg:px-12 py-32 bg-border/20 scroll-mt-20">
+        <section id="expertise" className="px-5 sm:px-8 lg:px-12 py-16 lg:py-32 bg-border/20 scroll-mt-20">
             <motion.h2
                 initial="hidden"
                 whileInView="visible"

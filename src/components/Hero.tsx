@@ -1,4 +1,11 @@
 import { motion } from 'motion/react';
+import { ArrowDownRight } from '@phosphor-icons/react';
+
+const baseAsset = (path: string) => {
+    if (path.startsWith('http')) return path;
+    const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+    return `${import.meta.env.BASE_URL}${cleanPath}`;
+};
 
 export default function Hero() {
     const fadeInUp = {
@@ -12,14 +19,14 @@ export default function Hero() {
     };
 
     return (
-        <section className="grid grid-cols-1 lg:grid-cols-12 min-h-[85vh] mb-32">
-            <div className="lg:col-span-5 pt-12 lg:pt-24 px-6 lg:px-12 flex flex-col justify-center">
+        <section className="grid grid-cols-1 lg:grid-cols-12 min-h-[75vh] lg:min-h-[85vh] mb-16 lg:mb-32">
+            <div className="lg:col-span-5 pt-6 lg:pt-24 px-5 sm:px-8 lg:px-12 flex flex-col justify-center">
                 <motion.h1
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={fadeInUp}
-                    className="text-4xl md:text-5xl lg:text-[4rem] tracking-tighter leading-[1.05] mb-8 font-medium text-foreground"
+                    className="text-3xl sm:text-5xl lg:text-[4rem] tracking-tighter leading-[1.08] sm:leading-[1.05] mb-6 sm:mb-8 font-medium text-foreground"
                 >
                     Architectural design<br />& interior execution.
                 </motion.h1>
@@ -28,7 +35,7 @@ export default function Hero() {
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={fadeInUp}
-                    className="text-subtle text-lg max-w-[40ch] mb-12 leading-relaxed font-light"
+                    className="text-subtle text-base sm:text-lg max-w-[40ch] mb-8 sm:mb-12 leading-relaxed font-light"
                 >
                     From conceptual planning and local permitting to high-end interior execution. We structure the environment.
                 </motion.p>
@@ -36,15 +43,23 @@ export default function Hero() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.8, delay: 0.2 }}
-                    className="flex gap-4"
+                    className="flex flex-wrap gap-3 sm:gap-4"
                 >
                     <motion.a
                         href="#work"
                         whileHover={{ scale: 0.98 }}
                         whileTap={{ scale: 0.95 }}
-                        className="bg-foreground text-background px-6 py-3 font-medium transition-colors hover:bg-subtle inline-block"
+                        className="bg-foreground text-background px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium transition-colors hover:bg-subtle inline-block cursor-pointer"
                     >
                         View Gallery
+                    </motion.a>
+                    <motion.a
+                        href="#methodology"
+                        whileHover={{ scale: 0.98 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="border border-border text-foreground px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium transition-colors hover:bg-border/40 inline-flex items-center gap-2 cursor-pointer"
+                    >
+                        Our Methodology <ArrowDownRight size={16} />
                     </motion.a>
                 </motion.div>
             </div>
@@ -53,12 +68,12 @@ export default function Hero() {
                 initial="hidden"
                 animate="visible"
                 variants={imageScale}
-                className="lg:col-span-7 relative bg-border h-[50vh] lg:h-full mt-12 lg:mt-0 w-full overflow-hidden"
+                className="lg:col-span-7 relative bg-border h-[40vh] sm:h-[50vh] lg:h-full mt-8 lg:mt-0 w-full overflow-hidden border border-border"
             >
                 <img
-                    src="https://picsum.photos/seed/jm-architects-hero-1/1600/1200"
-                    alt="Concrete and glass architectural hero"
-                    className="absolute inset-0 w-full h-full object-cover object-center opacity-80"
+                    src={baseAsset('/hero-architecture.png')}
+                    alt="JM Architects Monolithic Concrete and Glass Structure"
+                    className="absolute inset-0 w-full h-full object-cover object-center opacity-90 hover:scale-105 transition-transform duration-700"
                 />
             </motion.div>
         </section>

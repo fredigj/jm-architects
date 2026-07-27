@@ -49,4 +49,11 @@
   *, *::before, *::after {
     transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
   }
+
+  /* Hide default browser cursor completely on desktop across all elements, including hover states & drag classes */
+  @media (pointer: fine) {
+    *, *::before, *::after, html, body, a, button, input, select, textarea, [role="button"], [class*="cursor-"] {
+      cursor: none !important;
+    }
+  }
 }

@@ -1,9 +1,16 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
-import { Sun, MoonStars } from '@phosphor-icons/react';
+import { motion, AnimatePresence } from 'motion/react';
+import { Sun, MoonStars, List, X } from '@phosphor-icons/react';
+
+const baseAsset = (path: string) => {
+    if (path.startsWith('http')) return path;
+    const cleanPath = path.startsWith('/') ? path.slice(1) : path;
+    return `${import.meta.env.BASE_URL}${cleanPath}`;
+};
 
 export default function Header() {
     const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     // Initialize theme on mount (default to dark)
     useEffect(() => {
@@ -39,23 +46,28 @@ export default function Header() {
             initial={{ y: -50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }}
-            className="px-6 lg:px-12 py-8 flex justify-between items-center z-30 relative"
+            className="px-5 sm:px-8 lg:px-12 py-6 sm:py-8 flex justify-between items-center z-30 relative"
         >
-            <div className="text-xl font-medium tracking-tight text-foreground flex items-center gap-3">
-                <span>JM Architects</span>
-            </div>
+            <a href="#" className="text-xl font-medium tracking-tight text-foreground flex items-center gap-3 cursor-pointer">
+                <img
+                    src={theme === 'dark' ? baseAsset('/logo/LogoW.png') : baseAsset('/logo/LogoB.png')}
+                    alt="JM Architects Logo"
+                    className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-all duration-300"
+                />
+            </a>
 
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-4 sm:gap-8">
+                {/* Desktop Navigation Links */}
                 <nav className="hidden md:flex gap-8 text-sm text-subtle font-medium">
                     <a href="#work" className="hover:text-foreground transition-colors">Selected Work</a>
+                    <a href="#methodology" className="hover:text-foreground transition-colors">Methodology</a>
                     <a href="#expertise" className="hover:text-foreground transition-colors">Expertise</a>
-                    <a href="#contact" className="hover:text-foreground transition-colors">Contact</a>
                 </nav>
 
                 {/* Dark / Light Theme Toggle Button */}
                 <button
                     onClick={toggleTheme}
-                    className="p-2.5 rounded-full border border-border bg-background hover:bg-border/30 text-foreground transition-colors cursor-pointer flex items-center justify-center gap-2 text-xs font-mono"
+                    className="p-2.5 rounded-full border border-border bg-background hover:bg-border/40 text-foreground transition-colors cursor-pointer flex items-center justify-center gap-2 text-xs font-mono"
                     aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
                     title={`Current: ${theme.toUpperCase()} mode. Click to toggle.`}
                 >
@@ -71,7 +83,51 @@ export default function Header() {
                         </>
                     )}
                 </button>
+
+                {/* Mobile Menu Toggle Button */}
+                <button
+                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    className="md:hidden p-2.5 border border-border bg-background hover:bg-border/40 text-foreground transition-colors cursor-pointer flex items-center justify-center"
+                    aria-label="Toggle navigation menu"
+                >
+                    {mobileMenuOpen ? <X size={20} /> : <List size={20} />}
+                </button>
             </div>
+
+            {/* Mobile Dropdown Menu Drawer */}
+            <AnimatePresence>
+                {mobileMenuOpen && (
+                    <motion.div
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20 }}
+                        transition={{ duration: 0.3 }}
+                        className="absolute top-full left-0 w-full bg-background border-b border-border shadow-xl p-6 flex flex-col gap-4 md:hidden z-40"
+                    >
+                        <a
+                            href="#work"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="text-base font-medium py-2 border-b border-border/50 text-foreground hover:text-subtle transition-colors"
+                        >
+                            Selected Work
+                        </a>
+                        <a
+                            href="#methodology"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="text-base font-medium py-2 border-b border-border/50 text-foreground hover:text-subtle transition-colors"
+                        >
+                            Methodology
+                        </a>
+                        <a
+                            href="#expertise"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="text-base font-medium py-2 text-foreground hover:text-subtle transition-colors"
+                        >
+                            Expertise
+                        </a>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </motion.header>
     );
 }
