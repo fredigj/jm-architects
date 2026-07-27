@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'motion/react';
 
 export default function Header() {
@@ -6,7 +5,7 @@ export default function Header() {
         <motion.header
             initial={{ y: -50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }}
             className="px-6 lg:px-12 py-8 flex justify-between items-center z-10 relative"
         >
             <div className="text-xl font-medium tracking-tight text-foreground">JM Architects</div>
