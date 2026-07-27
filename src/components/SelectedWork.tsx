@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, MapPin, Ruler, Calendar, ArrowUpRight, FilePdf, Compass, SquaresFour } from '@phosphor-icons/react';
+import { MapPin, Ruler, ArrowRight, FilePdf, Compass, SquaresFour, CaretLeft, CaretRight, HandGrabbing } from '@phosphor-icons/react';
 
 interface Project {
     id: string;
@@ -25,13 +25,13 @@ const PROJECTS: Project[] = [
         title: 'Residence Alpha',
         subtitle: 'Residential Architecture & Interior Execution',
         status: 'Ongoing / Construction Phase',
-        typology: 'Private Villa Architecture',
+        typology: 'Private Villa',
         location: 'València, Spain',
         year: '2025 – Present',
         area: '650 m²',
         materials: ['Exposed Fair-Face Concrete', 'Navona Travertine', 'Scorched Cedar', 'Triple-Glazed Low-E Glass'],
         heroImage: 'https://picsum.photos/seed/jm-residence-hero/1600/1000',
-        concept: 'A monolithic concrete structure negotiating steep coastal topography. Cantilevered volumes frame panoramic Mediterranean views while creating self-shading microclimates.',
+        concept: 'A monolithic concrete structure negotiating steep coastal topography with self-shading microclimates.',
         narrative: 'Residence Alpha balances raw structural expression with warm interior materiality. Positioned on a steep 35-degree incline, the building is carved directly into the limestone bedrock. The upper pavilion contains living and dining areas bounded by floor-to-ceiling glass, while the cantilevered lower level houses private suites and a recessed infinity water patio.',
         renders: [
             {
@@ -68,14 +68,14 @@ const PROJECTS: Project[] = [
         title: 'Commercial Beta',
         subtitle: 'Commercial Headquarters & Adaptive Reuse',
         status: 'Ongoing / Permitting & Foundation',
-        typology: 'Corporate Headquarters',
+        typology: 'Corporate HQ',
         location: 'Zurich, Switzerland',
         year: '2025 – Present',
         area: '2,400 m²',
         materials: ['Recycled Structural Steel', 'Raw Jura Limestone', 'Perforated Acoustic Aluminum', 'Glulam Timber Trusses'],
         heroImage: 'https://picsum.photos/seed/jm-commercial-hero/1600/1000',
-        concept: 'Transforming a 19th-century industrial masonry structure into a net-zero corporate headquarters through precise structural insertions and a multi-story biophilic atrium.',
-        narrative: 'Commercial Beta synthesizes heritage preservation with forward-looking sustainable office design. The project retains the original brick outer envelope while carving out a central four-story glazed atrium that draws natural light deep into subterranean work spaces. Passive ventilation chimneys and solar-integrated glass facades reduce operational energy demand by over 60%.',
+        concept: 'Transforming a 19th-century industrial masonry structure into a net-zero corporate headquarters.',
+        narrative: 'Commercial Beta synthesizes heritage preservation with forward-looking sustainable office design. The project retains the original brick outer envelope while carving out a central four-story glazed atrium that draws natural light deep into subterranean work spaces. Passive ventilation chimneys reduce operational energy demand by over 60%.',
         renders: [
             {
                 title: 'Street Facing Facade Render',
@@ -109,28 +109,97 @@ const PROJECTS: Project[] = [
 ];
 
 export default function SelectedWork() {
-    const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-    const [activeTab, setActiveTab] = useState<'renders' | 'plans'>('renders');
+    const [expandedId, setExpandedId] = useState<string | null>(null);
+    const [isDragging, setIsDragging] = useState(false);
+    const [startX, setStartX] = useState(0);
+    const [scrollLeftPos, setScrollLeftPos] = useState(0);
 
-    // Close on Escape key
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') {
-                setSelectedProject(null);
-            }
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        return () => window.removeEventListener('keydown', handleKeyDown);
-    }, []);
+    const cardRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
+    const scrollContainerRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
 
-    // Lock body scroll when modal is open
+    // Lock page scrolling when a project is expanded
     useEffect(() => {
-        if (selectedProject) {
+        if (expandedId) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = 'auto';
         }
-    }, [selectedProject]);
+        return () => {
+            document.body.style.overflow = 'auto';
+        };
+    }, [expandedId]);
+
+    // Attach wheel listener to translate vertical scroll to horizontal track scroll
+    useEffect(() => {
+        if (!expandedId) return;
+
+        const el = scrollContainerRefs.current[expandedId];
+        if (!el) return;
+
+        const handleWheel = (e: WheelEvent) => {
+            e.preventDefault();
+            el.scrollLeft += e.deltaY * 1.5;
+        };
+
+        el.addEventListener('wheel', handleWheel, { passive: false });
+        return () => {
+            el.removeEventListener('wheel', handleWheel);
+        };
+    }, [expandedId]);
+
+    const toggleExpand = (id: string) => {
+        if (expandedId === id) {
+            setExpandedId(null);
+        } else {
+            setExpandedId(id);
+            // Centering auto-scroll timed precisely as the 0.85s expansion unfolds and finishes
+            setTimeout(() => {
+                const cardEl = cardRefs.current[id];
+                if (cardEl) {
+                    cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 350);
+            setTimeout(() => {
+                const cardEl = cardRefs.current[id];
+                if (cardEl) {
+                    cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }, 750);
+        }
+    };
+
+    const scrollRight = (id: string) => {
+        const el = scrollContainerRefs.current[id];
+        if (el) el.scrollBy({ left: 480, behavior: 'smooth' });
+    };
+
+    const scrollLeft = (id: string) => {
+        const el = scrollContainerRefs.current[id];
+        if (el) el.scrollBy({ left: -480, behavior: 'smooth' });
+    };
+
+    // Drag to scroll handlers
+    const handleMouseDown = (e: React.MouseEvent, id: string) => {
+        const el = scrollContainerRefs.current[id];
+        if (!el) return;
+        setIsDragging(true);
+        setStartX(e.pageX - el.offsetLeft);
+        setScrollLeftPos(el.scrollLeft);
+    };
+
+    const handleMouseLeaveOrUp = () => {
+        setIsDragging(false);
+    };
+
+    const handleMouseMove = (e: React.MouseEvent, id: string) => {
+        if (!isDragging) return;
+        const el = scrollContainerRefs.current[id];
+        if (!el) return;
+        e.preventDefault();
+        const x = e.pageX - el.offsetLeft;
+        const walk = (x - startX) * 1.8;
+        el.scrollLeft = scrollLeftPos - walk;
+    };
 
     const fadeInUp = {
         hidden: { opacity: 0, y: 30 },
@@ -138,246 +207,295 @@ export default function SelectedWork() {
     };
 
     return (
-        <section id="work" className="px-6 lg:px-12 py-24 border-t border-border scroll-mt-20">
-            <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                className="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6"
-            >
-                <div>
-                    <h2 className="text-3xl tracking-tight font-medium mb-4">Selected Commissions</h2>
-                    <p className="text-subtle max-w-[50ch] font-light">
-                        We approach each project as a unique response to its environment. Click any project card below to expand full architectural plans, renders, and site specs inline.
-                    </p>
-                </div>
-                <div className="text-xs uppercase tracking-widest text-subtle font-medium border border-border px-3 py-1.5 self-start md:self-auto">
-                    2 Active Commissions • 2025/2026
-                </div>
-            </motion.div>
+        <section id="work" className="w-full border-t border-border py-24 scroll-mt-20">
+            <div className="px-8 md:px-20 lg:px-32 max-w-[1450px] mx-auto">
+                {/* Section Header */}
+                <motion.div
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true }}
+                    variants={fadeInUp}
+                    className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6"
+                >
+                    <div>
+                        <h2 className="text-3xl tracking-tight font-medium mb-3">Selected Commissions</h2>
+                        <p className="text-subtle max-w-[55ch] font-light text-sm leading-relaxed">
+                            Click any project below to zoom into details. Once expanded, drag with your mouse or scroll your mouse wheel vertically to pan horizontally to the right.
+                        </p>
+                    </div>
+                    <div className="text-xs uppercase tracking-widest text-subtle font-mono border border-border px-3.5 py-1.5 self-start md:self-auto">
+                        2 Active Commissions • 2025/2026
+                    </div>
+                </motion.div>
 
-            {/* Project Cards Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-20">
-                {PROJECTS.map((project, idx) => (
-                    <motion.div
-                        key={project.id}
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.2 }}
-                        variants={fadeInUp}
-                        onClick={() => {
-                            setSelectedProject(project);
-                            setActiveTab('renders');
-                        }}
-                        className={`group cursor-pointer ${idx === 1 ? 'md:mt-16' : ''}`}
-                    >
-                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-border mb-6">
-                            <img
-                                src={project.heroImage}
-                                alt={project.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out opacity-90 grayscale group-hover:grayscale-0"
-                            />
-                            {/* Ongoing Badge */}
-                            <div className="absolute top-4 left-4 bg-background/90 backdrop-blur-md px-3 py-1 text-[11px] uppercase tracking-wider text-foreground font-medium border border-border">
-                                {project.status}
-                            </div>
-                            {/* Expand Hover Hint */}
-                            <div className="absolute bottom-4 right-4 bg-foreground text-background px-3.5 py-1.5 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-1.5 shadow-lg">
-                                Expand Case Study <ArrowUpRight size={14} weight="bold" />
-                            </div>
-                        </div>
+                {/* Compact Project Cards & Inline Horizontal Details */}
+                <div className="space-y-12">
+                    {PROJECTS.map((project) => {
+                        const isExpanded = expandedId === project.id;
 
-                        <div className="flex justify-between items-baseline mb-1">
-                            <h3 className="text-2xl font-medium tracking-tight group-hover:text-subtle transition-colors flex items-center gap-2">
-                                {project.title}
-                                <ArrowUpRight size={18} className="opacity-0 group-hover:opacity-100 transition-opacity text-foreground" />
-                            </h3>
-                            <span className="text-xs text-subtle font-mono">{project.area}</span>
-                        </div>
-                        <p className="text-subtle text-sm font-light mb-2">{project.subtitle}</p>
-                        <div className="flex items-center gap-4 text-xs text-subtle/80 font-mono">
-                            <span className="flex items-center gap-1"><MapPin size={13} /> {project.location}</span>
-                            <span>•</span>
-                            <span className="flex items-center gap-1"><Calendar size={13} /> {project.year}</span>
-                        </div>
-                    </motion.div>
-                ))}
-            </div>
-
-            {/* EXPANDED PROJECT MODAL / DRAWER */}
-            <AnimatePresence>
-                {selectedProject && (
-                    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 overflow-y-auto">
-                        {/* Backdrop Blur */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            onClick={() => setSelectedProject(null)}
-                            className="fixed inset-0 bg-background/80 backdrop-blur-md"
-                        />
-
-                        {/* Modal Container */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 40, scale: 0.98 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: 30, scale: 0.98 }}
-                            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            className="relative w-full max-w-6xl max-h-[90vh] bg-background border border-border shadow-2xl flex flex-col overflow-hidden z-10 my-auto"
-                        >
-                            {/* Sticky Header Bar */}
-                            <div className="sticky top-0 z-20 bg-background/95 backdrop-blur-md px-6 py-5 border-b border-border flex items-center justify-between">
-                                <div>
-                                    <div className="flex items-center gap-3 mb-1">
-                                        <span className="text-[10px] uppercase tracking-widest px-2 py-0.5 border border-border font-mono text-subtle">
-                                            {selectedProject.status}
-                                        </span>
-                                        <span className="text-xs text-subtle font-light">{selectedProject.typology}</span>
-                                    </div>
-                                    <h3 className="text-2xl font-medium tracking-tight">{selectedProject.title}</h3>
-                                </div>
-                                <button
-                                    onClick={() => setSelectedProject(null)}
-                                    className="p-2.5 rounded-full hover:bg-border/50 text-foreground transition-colors cursor-pointer border border-border"
-                                    aria-label="Close Project View"
+                        return (
+                            <motion.div
+                                key={project.id}
+                                ref={(el) => {
+                                    cardRefs.current[project.id] = el;
+                                }}
+                                initial="hidden"
+                                whileInView="visible"
+                                viewport={{ once: true, amount: 0.1 }}
+                                variants={fadeInUp}
+                                animate={{
+                                    scale: isExpanded ? 1.07 : 1,
+                                    boxShadow: isExpanded ? '0 40px 80px -20px rgba(0,0,0,0.32)' : 'none'
+                                }}
+                                transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                                className={`border transition-colors duration-700 overflow-hidden ${isExpanded ? 'border-foreground bg-background z-20 relative' : 'border-border/80 bg-background z-0'
+                                    }`}
+                            >
+                                {/* COMPACT CARD ROW (CLICKABLE HEADER) */}
+                                <div
+                                    onClick={() => toggleExpand(project.id)}
+                                    className="p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6 cursor-pointer hover:bg-border/20 transition-colors group"
                                 >
-                                    <X size={20} weight="bold" />
-                                </button>
-                            </div>
-
-                            {/* Scrollable Content Body */}
-                            <div className="overflow-y-auto p-6 lg:p-10 space-y-12">
-                                {/* Hero Image Banner */}
-                                <div className="relative aspect-[16/9] w-full bg-border overflow-hidden">
-                                    <img
-                                        src={selectedProject.heroImage}
-                                        alt={selectedProject.title}
-                                        className="w-full h-full object-cover"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent flex items-end p-6 lg:p-8">
-                                        <p className="text-foreground text-lg lg:text-xl font-light max-w-[65ch] leading-relaxed">
-                                            "{selectedProject.concept}"
-                                        </p>
-                                    </div>
-                                </div>
-
-                                {/* Project Metrics Grid */}
-                                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-6 bg-border/20 border border-border">
-                                    <div>
-                                        <span className="text-[10px] uppercase tracking-wider text-subtle block mb-1 font-mono">Location</span>
-                                        <span className="text-sm font-medium flex items-center gap-1.5">
-                                            <MapPin size={15} className="text-subtle" /> {selectedProject.location}
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span className="text-[10px] uppercase tracking-wider text-subtle block mb-1 font-mono">Timeline</span>
-                                        <span className="text-sm font-medium flex items-center gap-1.5">
-                                            <Calendar size={15} className="text-subtle" /> {selectedProject.year}
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span className="text-[10px] uppercase tracking-wider text-subtle block mb-1 font-mono">Gross Floor Area</span>
-                                        <span className="text-sm font-medium flex items-center gap-1.5">
-                                            <Ruler size={15} className="text-subtle" /> {selectedProject.area}
-                                        </span>
-                                    </div>
-                                    <div>
-                                        <span className="text-[10px] uppercase tracking-wider text-subtle block mb-1 font-mono">Architectural Typology</span>
-                                        <span className="text-sm font-medium flex items-center gap-1.5">
-                                            <Compass size={15} className="text-subtle" /> {selectedProject.typology}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                {/* Narrative & Materiality */}
-                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                                    <div className="lg:col-span-7 space-y-4">
-                                        <h4 className="text-lg font-medium tracking-tight">Architectural Concept & Execution</h4>
-                                        <p className="text-subtle font-light leading-relaxed text-base">
-                                            {selectedProject.narrative}
-                                        </p>
-                                    </div>
-                                    <div className="lg:col-span-5 bg-border/30 p-6 border border-border space-y-4">
-                                        <h4 className="text-sm font-medium tracking-tight uppercase tracking-wider text-subtle flex items-center gap-2">
-                                            <SquaresFour size={16} /> Material Palette
-                                        </h4>
-                                        <ul className="space-y-2">
-                                            {selectedProject.materials.map((mat, i) => (
-                                                <li key={i} className="text-xs text-foreground font-mono flex items-center gap-2">
-                                                    <span className="w-1.5 h-1.5 bg-foreground rounded-full" />
-                                                    {mat}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                </div>
-
-                                {/* Tabbed Gallery (Renders vs Plans) */}
-                                <div className="space-y-6 pt-6 border-t border-border">
-                                    <div className="flex items-center justify-between border-b border-border pb-4">
-                                        <div className="flex gap-4">
-                                            <button
-                                                onClick={() => setActiveTab('renders')}
-                                                className={`text-sm font-medium tracking-tight transition-colors pb-1 border-b-2 cursor-pointer ${activeTab === 'renders'
-                                                        ? 'border-foreground text-foreground'
-                                                        : 'border-transparent text-subtle hover:text-foreground'
-                                                    }`}
-                                            >
-                                                3D Renders & Visualizations ({selectedProject.renders.length})
-                                            </button>
-                                            <button
-                                                onClick={() => setActiveTab('plans')}
-                                                className={`text-sm font-medium tracking-tight transition-colors pb-1 border-b-2 cursor-pointer ${activeTab === 'plans'
-                                                        ? 'border-foreground text-foreground'
-                                                        : 'border-transparent text-subtle hover:text-foreground'
-                                                    }`}
-                                            >
-                                                Floor Plans & Technical Drawings ({selectedProject.plans.length})
-                                            </button>
+                                    <div className="flex items-center gap-6">
+                                        {/* Compact Thumbnail Image */}
+                                        <div className="w-24 h-20 sm:w-36 sm:h-26 bg-border overflow-hidden shrink-0 relative">
+                                            <motion.img
+                                                src={project.heroImage}
+                                                alt={project.title}
+                                                className="w-full h-full object-cover opacity-90 grayscale group-hover:grayscale-0"
+                                                whileHover={{ scale: 1.1 }}
+                                                transition={{ duration: 0.5 }}
+                                            />
+                                        </div>
+                                        <div>
+                                            <div className="flex items-center gap-3 mb-1.5">
+                                                <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 border border-border font-mono text-subtle">
+                                                    {project.status}
+                                                </span>
+                                                <span className="text-xs text-subtle font-light hidden sm:inline">{project.typology}</span>
+                                            </div>
+                                            <h3 className="text-2xl sm:text-3xl font-medium tracking-tight group-hover:text-subtle transition-colors">
+                                                {project.title}
+                                            </h3>
+                                            <p className="text-subtle text-xs font-light mt-1 max-w-[45ch] line-clamp-1">{project.subtitle}</p>
                                         </div>
                                     </div>
 
-                                    {/* Gallery Items */}
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                        {(activeTab === 'renders' ? selectedProject.renders : selectedProject.plans).map((item, index) => (
-                                            <div key={index} className="group bg-border/20 border border-border p-3 space-y-3">
-                                                <div className="aspect-[4/3] w-full bg-border overflow-hidden relative">
-                                                    <img
-                                                        src={item.image}
-                                                        alt={item.title}
-                                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                                    />
-                                                </div>
-                                                <div>
-                                                    <h5 className="text-sm font-medium tracking-tight mb-1">{item.title}</h5>
-                                                    <p className="text-xs text-subtle font-light">{item.caption}</p>
-                                                </div>
-                                            </div>
-                                        ))}
+                                    <div className="flex items-center justify-between md:justify-end gap-6 shrink-0 border-t md:border-t-0 pt-4 md:pt-0 border-border">
+                                        <div className="text-right text-xs font-mono text-subtle space-y-0.5">
+                                            <div className="flex items-center justify-end gap-1"><MapPin size={12} /> {project.location}</div>
+                                            <div className="flex items-center justify-end gap-1"><Ruler size={12} /> {project.area}</div>
+                                        </div>
+                                        <button
+                                            className={`px-5 py-2.5 text-xs font-medium border border-border transition-colors flex items-center gap-2 cursor-pointer ${isExpanded ? 'bg-foreground text-background' : 'bg-background text-foreground hover:bg-border/40'
+                                                }`}
+                                        >
+                                            {isExpanded ? 'Close Details ✕' : 'View Details ➔'}
+                                        </button>
                                     </div>
                                 </div>
 
-                                {/* Download PDF CTA */}
-                                <div className="p-8 bg-foreground text-background flex flex-col sm:flex-row items-center justify-between gap-6">
-                                    <div>
-                                        <h4 className="text-lg font-medium tracking-tight mb-1">Download Full Commission Brief</h4>
-                                        <p className="text-background/80 text-xs font-light max-w-[45ch]">
-                                            Request high-resolution architectural documentation and technical drawings for {selectedProject.title}.
-                                        </p>
-                                    </div>
-                                    <button
-                                        onClick={() => alert(`Downloading high-resolution presentation PDF for ${selectedProject.title}...`)}
-                                        className="bg-background text-foreground px-5 py-2.5 text-xs font-medium tracking-wider uppercase hover:bg-background/90 transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
-                                    >
-                                        <FilePdf size={18} /> Download Portfolio PDF
-                                    </button>
-                                </div>
-                            </div>
-                        </motion.div>
-                    </div>
-                )}
-            </AnimatePresence>
+                                {/* INLINE HORIZONTAL EXPANDED DETAILS TRACK */}
+                                <AnimatePresence>
+                                    {isExpanded && (
+                                        <motion.div
+                                            initial={{ height: 0, opacity: 0, y: -15 }}
+                                            animate={{ height: 'auto', opacity: 1, y: 0 }}
+                                            exit={{ height: 0, opacity: 0, y: -15 }}
+                                            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+                                            className="border-t border-border bg-border/10"
+                                        >
+                                            <div className="p-6 sm:p-8 lg:p-10">
+                                                {/* Track Control Bar */}
+                                                <div className="flex items-center justify-between mb-6">
+                                                    <div className="flex items-center gap-3 text-xs font-mono text-subtle uppercase tracking-wider">
+                                                        <span className="flex items-center gap-1.5 text-foreground font-medium">
+                                                            <HandGrabbing size={15} /> Drag or Scroll Mouse Wheel
+                                                        </span>
+                                                        <span>•</span>
+                                                        <span className="flex items-center gap-1">
+                                                            Pan Right <ArrowRight size={14} className="animate-pulse text-foreground" />
+                                                        </span>
+                                                    </div>
+                                                    <div className="flex items-center gap-2">
+                                                        <button
+                                                            onClick={() => scrollLeft(project.id)}
+                                                            className="p-2.5 border border-border bg-background hover:bg-border/30 text-foreground transition-colors cursor-pointer"
+                                                            title="Scroll Left"
+                                                        >
+                                                            <CaretLeft size={16} />
+                                                        </button>
+                                                        <button
+                                                            onClick={() => scrollRight(project.id)}
+                                                            className="p-2.5 border border-border bg-background hover:bg-border/30 text-foreground transition-colors cursor-pointer"
+                                                            title="Scroll Right"
+                                                        >
+                                                            <CaretRight size={16} />
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                {/* HORIZONTAL SCROLLABLE CONTAINER WITH IN-AND-OUT SCROLL ANIMATIONS */}
+                                                <div
+                                                    ref={(el) => {
+                                                        scrollContainerRefs.current[project.id] = el;
+                                                    }}
+                                                    onMouseDown={(e) => handleMouseDown(e, project.id)}
+                                                    onMouseLeave={handleMouseLeaveOrUp}
+                                                    onMouseUp={handleMouseLeaveOrUp}
+                                                    onMouseMove={(e) => handleMouseMove(e, project.id)}
+                                                    className={`flex gap-6 overflow-x-auto pb-4 select-none scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                                                        }`}
+                                                >
+                                                    {/* CARD 1: OVERVIEW & SPECS */}
+                                                    <motion.div
+                                                        initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
+                                                        whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                                                        viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
+                                                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                                                        className="w-[340px] sm:w-[420px] shrink-0 bg-background border border-border p-6 sm:p-8 flex flex-col justify-between shadow-sm"
+                                                    >
+                                                        <div>
+                                                            <div className="text-[10px] uppercase tracking-wider font-mono text-subtle mb-2">Project Brief</div>
+                                                            <h4 className="text-xl font-medium tracking-tight mb-3">Spatial Concept</h4>
+                                                            <p className="text-subtle text-xs font-light leading-relaxed mb-5">
+                                                                "{project.concept}"
+                                                            </p>
+                                                            <p className="text-subtle text-xs font-light leading-relaxed mb-6">
+                                                                {project.narrative}
+                                                            </p>
+                                                        </div>
+
+                                                        <div className="space-y-3 pt-4 border-t border-border">
+                                                            <div className="text-[10px] uppercase tracking-wider font-mono text-subtle flex items-center gap-1.5">
+                                                                <SquaresFour size={14} /> Material Palette
+                                                            </div>
+                                                            <div className="flex flex-wrap gap-1.5">
+                                                                {project.materials.map((mat, i) => (
+                                                                    <span key={i} className="text-[11px] font-mono px-2 py-1 bg-border/40 text-foreground border border-border/50">
+                                                                        {mat}
+                                                                    </span>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    </motion.div>
+
+                                                    {/* CARD 2: MAIN HERO RENDER */}
+                                                    <motion.div
+                                                        initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
+                                                        whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                                                        viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
+                                                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                                                        className="w-[480px] sm:w-[580px] shrink-0 bg-background border border-border p-4 flex flex-col justify-between shadow-sm group/card"
+                                                    >
+                                                        <div className="aspect-[16/10] w-full bg-border overflow-hidden mb-4 relative">
+                                                            <motion.img
+                                                                src={project.heroImage}
+                                                                alt={project.title}
+                                                                whileHover={{ scale: 1.05 }}
+                                                                transition={{ duration: 0.5 }}
+                                                                className="w-full h-full object-cover pointer-events-none"
+                                                            />
+                                                            <span className="absolute top-3 left-3 bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase font-mono tracking-wider border border-border">
+                                                                Main Visual
+                                                            </span>
+                                                        </div>
+                                                        <div>
+                                                            <h5 className="text-sm font-medium tracking-tight">Primary Site & Form Concept</h5>
+                                                            <p className="text-xs text-subtle font-light mt-1">High-resolution exterior render framing primary spatial orientation.</p>
+                                                        </div>
+                                                    </motion.div>
+
+                                                    {/* CARDS 3+: RENDERS GALLERY */}
+                                                    {project.renders.map((render, i) => (
+                                                        <motion.div
+                                                            key={`render-${i}`}
+                                                            initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
+                                                            whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                                                            viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
+                                                            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                                                            className="w-[420px] sm:w-[500px] shrink-0 bg-background border border-border p-4 flex flex-col justify-between shadow-sm group/card"
+                                                        >
+                                                            <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-4 relative">
+                                                                <motion.img
+                                                                    src={render.image}
+                                                                    alt={render.title}
+                                                                    whileHover={{ scale: 1.05 }}
+                                                                    transition={{ duration: 0.5 }}
+                                                                    className="w-full h-full object-cover pointer-events-none"
+                                                                />
+                                                                <span className="absolute top-3 left-3 bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase font-mono tracking-wider border border-border">
+                                                                    Visualization 0{i + 1}
+                                                                </span>
+                                                            </div>
+                                                            <div>
+                                                                <h5 className="text-sm font-medium tracking-tight">{render.title}</h5>
+                                                                <p className="text-xs text-subtle font-light mt-1">{render.caption}</p>
+                                                            </div>
+                                                        </motion.div>
+                                                    ))}
+
+                                                    {/* CARDS N+: FLOOR PLANS & TECHNICAL DRAWINGS */}
+                                                    {project.plans.map((plan, i) => (
+                                                        <motion.div
+                                                            key={`plan-${i}`}
+                                                            initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
+                                                            whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                                                            viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
+                                                            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                                                            className="w-[420px] sm:w-[500px] shrink-0 bg-background border border-border p-4 flex flex-col justify-between shadow-sm group/card"
+                                                        >
+                                                            <div className="aspect-[4/3] w-full bg-border overflow-hidden mb-4 relative">
+                                                                <motion.img
+                                                                    src={plan.image}
+                                                                    alt={plan.title}
+                                                                    whileHover={{ scale: 1.05 }}
+                                                                    transition={{ duration: 0.5 }}
+                                                                    className="w-full h-full object-cover mix-blend-multiply opacity-90 pointer-events-none"
+                                                                />
+                                                                <span className="absolute top-3 left-3 bg-background/90 backdrop-blur-md px-2.5 py-1 text-[10px] uppercase font-mono tracking-wider border border-border flex items-center gap-1">
+                                                                    <Compass size={12} /> Technical Plan 0{i + 1}
+                                                                </span>
+                                                            </div>
+                                                            <div>
+                                                                <h5 className="text-sm font-medium tracking-tight">{plan.title}</h5>
+                                                                <p className="text-xs text-subtle font-light mt-1">{plan.caption}</p>
+                                                            </div>
+                                                        </motion.div>
+                                                    ))}
+
+                                                    {/* FINAL CARD: DOWNLOAD PDF BRIEF */}
+                                                    <motion.div
+                                                        initial={{ opacity: 0.2, scale: 0.93, x: 40 }}
+                                                        whileInView={{ opacity: 1, scale: 1, x: 0 }}
+                                                        viewport={{ root: { current: scrollContainerRefs.current[project.id] }, amount: 0.15, margin: '0px -50px 0px -50px' }}
+                                                        transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+                                                        className="w-[340px] shrink-0 bg-foreground text-background border border-foreground p-6 sm:p-8 flex flex-col justify-between shadow-sm"
+                                                    >
+                                                        <div>
+                                                            <div className="text-[10px] uppercase tracking-wider font-mono text-background/70 mb-2">Technical Dossier</div>
+                                                            <h4 className="text-xl font-medium tracking-tight mb-3">Download Complete Presentation</h4>
+                                                            <p className="text-background/80 text-xs font-light leading-relaxed">
+                                                                Includes high-resolution vector elevations, structural cross-sections, and complete material schedules for {project.title}.
+                                                            </p>
+                                                        </div>
+                                                        <button
+                                                            onClick={() => alert(`Downloading high-resolution presentation PDF for ${project.title}...`)}
+                                                            className="w-full bg-background text-foreground py-3 text-xs font-medium tracking-wider uppercase hover:bg-background/90 transition-colors flex items-center justify-center gap-2 cursor-pointer mt-6"
+                                                        >
+                                                            <FilePdf size={18} /> Download Portfolio PDF
+                                                        </button>
+                                                    </motion.div>
+                                                </div>
+                                            </div>
+                                        </motion.div>
+                                    )}
+                                </AnimatePresence>
+                            </motion.div>
+                        );
+                    })}
+                </div>
+            </div>
         </section>
     );
 }
