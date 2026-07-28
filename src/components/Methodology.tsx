@@ -13,38 +13,38 @@ interface ProcessStep {
 const PROCESS_STEPS: ProcessStep[] = [
     {
         number: '01',
-        title: 'Topographic & Solar Analysis',
-        subtitle: 'Site Carving & Microclimate Mapping',
-        description: 'Before drawing a single line, we map thermal solar orientation, wind corridors, and limestone bedrock geology to carve self-shading structures directly into the landscape.',
-        metrics: '100% Passive Solar Optimized'
+        title: 'Site & Climate Analysis',
+        subtitle: 'Topography & Orientation',
+        description: 'Before drawing, we analyze site topography, solar angles, and local wind patterns to optimize natural lighting, shadow comfort, and energy efficiency.',
+        metrics: 'Passive Solar & Solar Shading'
     },
     {
         number: '02',
-        title: 'Parametric Spatial Modeling',
-        subtitle: 'Digital Twin & Acoustic Simulation',
-        description: 'Utilizing 3D parametric algorithms to sculpt structural geometry. Double-curved shells and kinetic facades are engineered to maximize natural daylight while eliminating artificial acoustic reverberation.',
-        metrics: 'Sub-Millimeter Structural Tolerance'
+        title: '3D Spatial Modeling',
+        subtitle: 'BIM & Structural Coordination',
+        description: 'Using 3D parametric software, we develop detailed spatial models to evaluate layout flow, structural grid efficiency, and daylighting throughout the year.',
+        metrics: 'Fully Coordinated BIM Model'
     },
     {
         number: '03',
-        title: 'Permitting & Structural Engineering',
-        subtitle: 'Eurocode Compliance & Seismic Safety',
-        description: 'Comprehensive technical dossiers, seismic rock anchor calculations, and municipal permitting approvals managed seamlessly with local municipal authorities.',
-        metrics: 'Full Municipal Permitting Approval'
+        title: 'Engineering & Permitting',
+        subtitle: 'Eurocode & Technical Clearances',
+        description: 'We compile comprehensive construction dossier packages, structural seismic calculations, and secure municipal building permits with local authorities.',
+        metrics: 'Full Municipal Approval'
     },
     {
         number: '04',
-        title: 'Tactile Material Selection',
-        subtitle: 'Quarry Inspection & Custom Mock-ups',
-        description: 'We source raw materials directly from Italian limestone quarries, German timber glulam mills, and Japanese Shou Sugi Ban artisans. Full-scale physical mock-ups ensure tactile perfection.',
-        metrics: 'Direct Quarry Sourcing'
+        title: 'Material Sourcing & Mock-ups',
+        subtitle: 'Sampling & Quality Inspection',
+        description: 'We work directly with stone quarries, timber mills, and metal fabricators. Physical mock-ups and material samples are reviewed to verify texture, tone, and joinery quality.',
+        metrics: 'Verified Material Sourcing'
     },
     {
         number: '05',
-        title: 'On-Site Construction Supervision',
-        subtitle: 'Turnkey Execution & Millimeter Alignment',
-        description: 'Our architects remain on-site throughout construction, overseeing concrete formwork pours, bronze curtain wall installation, and custom interior joinery fitting.',
-        metrics: '100% On-Site Architectural Care'
+        title: 'Construction Oversight',
+        subtitle: 'Site Coordination & Management',
+        description: 'Our team maintains active on-site supervision throughout construction—guiding concrete formwork, exterior curtain wall installation, and interior joinery fit-outs.',
+        metrics: 'Direct Site Supervision'
     }
 ];
 
@@ -59,7 +59,7 @@ export default function Methodology() {
     return (
         <section id="methodology" className="w-full border-t border-border py-24 bg-background scroll-mt-20">
             <div className="px-6 lg:px-12 max-w-[1450px] mx-auto">
-                {/* Header & Live Studio Metrics */}
+                {/* Header & Studio Metrics */}
                 <motion.div
                     initial="hidden"
                     whileInView="visible"
@@ -73,27 +73,27 @@ export default function Methodology() {
                         </div>
                         <h2 className="text-3xl lg:text-4xl tracking-tight font-medium mb-3">Architectural Methodology</h2>
                         <p className="text-subtle max-w-[55ch] font-light text-sm leading-relaxed">
-                            A rigorous 5-phase framework bridging visionary concept design with flawless on-site technical execution.
+                            A structured 5-phase process bridging initial architectural concept with technical precision and on-site delivery.
                         </p>
                     </div>
 
-                    {/* Live Metrics Ticker Bar */}
+                    {/* Studio Metrics Bar */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-border/20 p-4 sm:p-5 border border-border">
                         <div className="border-r border-border/60 pr-3 sm:pr-4">
-                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Built Volume</span>
-                            <span className="text-base sm:text-lg font-medium tracking-tight">35,300 m³</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Total Area</span>
+                            <span className="text-base sm:text-lg font-medium tracking-tight">35,300 m²</span>
                         </div>
                         <div className="sm:border-r border-border/60 pr-3 sm:pr-4">
-                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Active Latitudes</span>
-                            <span className="text-base sm:text-lg font-medium tracking-tight">40.4°N / 41.3°N</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Locations</span>
+                            <span className="text-base sm:text-lg font-medium tracking-tight">Tirana & Vlorë</span>
                         </div>
                         <div className="border-r border-border/60 pr-3 sm:pr-4 border-t sm:border-t-0 pt-3 sm:pt-0">
-                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Laser Alignment</span>
-                            <span className="text-base sm:text-lg font-medium tracking-tight">±0.5 mm</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Compliance</span>
+                            <span className="text-base sm:text-lg font-medium tracking-tight">Eurocode Standard</span>
                         </div>
                         <div className="border-t sm:border-t-0 pt-3 sm:pt-0">
-                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Turnkey Delivery</span>
-                            <span className="text-base sm:text-lg font-medium tracking-tight">100%</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Service</span>
+                            <span className="text-base sm:text-lg font-medium tracking-tight">Full Project Oversight</span>
                         </div>
                     </div>
                 </motion.div>

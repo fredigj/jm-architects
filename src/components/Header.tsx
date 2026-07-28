@@ -48,15 +48,15 @@ export default function Header() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }}
             className="px-5 sm:px-8 lg:px-12 py-6 sm:py-8 flex justify-between items-center z-30 relative"
         >
-            <a href="#" className="text-xl font-medium tracking-tight text-foreground flex items-center gap-3 cursor-pointer">
+            <a href="#" className="absolute left-5 sm:left-8 lg:left-12 top-1/2 -translate-y-1/2 cursor-pointer z-10 flex items-center">
                 <img
                     src={theme === 'dark' ? baseAsset('/logo/LogoW.png') : baseAsset('/logo/LogoB.png')}
                     alt="JM Architects Logo"
-                    className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-all duration-300"
+                    className="h-14 sm:h-16 md:h-18 lg:h-22 w-auto max-w-[55vw] sm:max-w-none object-contain transition-all duration-300 pointer-events-auto"
                 />
             </a>
 
-            <div className="flex items-center gap-4 sm:gap-8">
+            <div className="flex items-center gap-4 sm:gap-8 ml-auto">
                 {/* Desktop Navigation Links */}
                 <nav className="hidden md:flex gap-8 text-sm text-subtle font-medium">
                     <a href="#work" className="hover:text-foreground transition-colors">Selected Work</a>

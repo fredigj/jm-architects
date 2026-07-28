@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { ArrowDownRight } from '@phosphor-icons/react';
+import { ArrowDownRight, ArrowRight } from '@phosphor-icons/react';
 
 const baseAsset = (path: string) => {
     if (path.startsWith('http')) return path;
@@ -35,9 +35,9 @@ export default function Hero() {
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={fadeInUp}
-                    className="text-subtle text-base sm:text-lg max-w-[40ch] mb-8 sm:mb-12 leading-relaxed font-light"
+                    className="text-subtle text-base sm:text-lg max-w-[42ch] mb-8 sm:mb-12 leading-relaxed font-light"
                 >
-                    From conceptual planning and local permitting to high-end interior execution. We structure the environment.
+                    From site master planning and municipal permitting to interior execution. We design and deliver refined contemporary architecture across Albania and the region.
                 </motion.p>
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -49,9 +49,9 @@ export default function Hero() {
                         href="#work"
                         whileHover={{ scale: 0.98 }}
                         whileTap={{ scale: 0.95 }}
-                        className="bg-foreground text-background px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium transition-colors hover:bg-subtle inline-block cursor-pointer"
+                        className="bg-foreground text-background px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium transition-colors hover:bg-subtle inline-flex items-center gap-2 cursor-pointer"
                     >
-                        View Gallery
+                        View Projects <ArrowRight size={16} />
                     </motion.a>
                     <motion.a
                         href="#methodology"
@@ -59,7 +59,7 @@ export default function Hero() {
                         whileTap={{ scale: 0.95 }}
                         className="border border-border text-foreground px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium transition-colors hover:bg-border/40 inline-flex items-center gap-2 cursor-pointer"
                     >
-                        Our Methodology <ArrowDownRight size={16} />
+                        Studio Process <ArrowDownRight size={16} />
                     </motion.a>
                 </motion.div>
             </div>

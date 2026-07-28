@@ -29,7 +29,7 @@ export default function Expertise() {
                     <img src="https://picsum.photos/seed/jm-expertise-1/1000/600" className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity group-hover:opacity-40 transition-opacity duration-700" alt="" />
                     <div className="relative z-10">
                         <h3 className="text-2xl font-medium tracking-tight mb-3">Architectural Design</h3>
-                        <p className="text-subtle max-w-[45ch] font-light">Transforming abstract concepts into rigorous spatial realities. We lead the entire lifecycle of building creation.</p>
+                        <p className="text-subtle max-w-[48ch] font-light leading-relaxed">Developing tailored residential, commercial, and mixed-use buildings from initial concept drawings through complete technical construction documentation.</p>
                     </div>
                 </motion.div>
 
@@ -39,8 +39,8 @@ export default function Expertise() {
                         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 22h20L12 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" /></svg>
                     </div>
                     <div>
-                        <h3 className="text-xl font-medium tracking-tight mb-3">Construction Permitting</h3>
-                        <p className="text-subtle font-light text-sm">Navigating local regulations requires precision. We handle all administrative and bureaucratic clearances smoothly.</p>
+                        <h3 className="text-xl font-medium tracking-tight mb-3">Permitting & Compliance</h3>
+                        <p className="text-subtle font-light text-sm leading-relaxed">Managing technical dossiers, structural calculations, and municipal permits to ensure full compliance with regional building codes.</p>
                     </div>
                 </motion.div>
 
@@ -48,10 +48,10 @@ export default function Expertise() {
                 <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={imageScale} className="md:col-span-12 bg-border/30 p-8 lg:p-12 flex flex-col md:flex-row gap-8 items-center min-h-[30vh]">
                     <div className="flex-1">
                         <h3 className="text-2xl font-medium tracking-tight mb-3">Interior Execution</h3>
-                        <p className="text-subtle max-w-[50ch] font-light mb-6">Execution is where design becomes physical. Our interior teams coordinate materials, lighting, and finishes to reflect the core architectural intent without compromise.</p>
+                        <p className="text-subtle max-w-[52ch] font-light leading-relaxed mb-6">Translating architectural concepts into detailed interior spaces—overseeing custom joinery, lighting layouts, and material installations directly on site.</p>
                     </div>
                     <div className="w-full md:w-1/3 aspect-[16/9] bg-border overflow-hidden relative">
-                        <img src="https://picsum.photos/seed/jm-expertise-interior/600/400" className="absolute inset-0 w-full h-full object-cover mix-blend-luminosity opacity-80 cursor-pointer hover:scale-105 transition-transform duration-700" alt="Interior Details" />
+                        <img src="https://picsum.photos/seed/jm-expertise-interior/600/400" className="absolute inset-0 w-full h-full object-cover mix-blend-luminosity opacity-80 cursor-pointer hover:scale-105 transition-transform duration-700" alt="Interior Execution Details" />
                     </div>
                 </motion.div>
             </div>

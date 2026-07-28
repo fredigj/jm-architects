@@ -4,8 +4,8 @@ export default function Footer() {
         <footer id="contact" className="px-6 lg:px-12 py-24 flex flex-col md:flex-row justify-between items-start gap-12 bg-background">
             <div>
                 <div className="text-2xl font-medium tracking-tight text-foreground mb-4">JM Architects</div>
-                <p className="text-subtle font-light max-w-[30ch]">
-                    Building physical boundaries that define the next generation of spatial experience.
+                <p className="text-subtle font-light max-w-[34ch] text-sm leading-relaxed">
+                    Architecture, urban planning, and interior execution practice based in Tirana, Albania.
                 </p>
             </div>
             <div className="flex flex-col gap-2 text-sm">

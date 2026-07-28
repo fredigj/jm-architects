@@ -30,86 +30,86 @@ const PROJECTS: Project[] = [
     {
         id: 'luzaj-towers',
         title: 'Luzaj Towers',
-        subtitle: 'Mixed-Use Towers & Isuf Luzaj Cultural Exhibition Space',
-        status: 'Ongoing / Construction Phase',
-        typology: 'Mixed-Use Towers & Cultural Center',
+        subtitle: 'Mixed-Use High-Rise & Isuf Luzaj Cultural Gallery',
+        status: 'Under Construction',
+        typology: 'Mixed-Use High-Rise & Cultural Center',
         location: 'Vlorë, Albania',
         coordinates: '40.437857, 19.498076',
-        locationDescription: 'Coastal mixed-use complex in Vlorë featuring luxury residences, commercial spaces, and the Isuf Luzaj exhibition gallery.',
+        locationDescription: 'Waterfront mixed-use development in Vlorë combining residential apartments, boutique retail, and a public exhibition gallery.',
         year: '2025 – Present',
         area: '16,800 m²',
-        materials: ['Exposed Fair-Face Concrete', 'Triple-Glazed Low-E Glass', 'Brushed Bronze Panels', 'Isuf Luzaj Exhibition Gallery', 'Structural Steel Core'],
+        materials: ['Fair-Face Architectural Concrete', 'Low-E Glass Curtain Wall', 'Anodized Bronze Framing', 'Cast Stone Paving'],
         heroImage: baseAsset('/projects/luzaj-tower/renders/render2.webp'),
-        concept: 'A sculpted multi-tower development featuring a dedicated cultural exhibition space for Isuf Luzaj, paired with high-end residential, commercial, and public plazas.',
-        narrative: 'Luzaj Towers synthesizes contemporary architectural tower forms with cultural heritage. At its core, the project houses a state-of-the-art exhibition gallery dedicated to the legacy of Isuf Luzaj, seamlessly integrated with luxury residences, commercial spaces, and elevated public terraces.',
+        concept: 'Twin residential and commercial towers linked by a public podium housing the Isuf Luzaj cultural gallery.',
+        narrative: 'Designed for Vlorë\'s evolving coastal skyline, Luzaj Towers balances private living with civic space. At ground level, the building opens into a public courtyard and exhibition space honoring writer Isuf Luzaj, while upper floors provide residential units oriented toward coastal views.',
         renders: [
             {
-                title: 'Isuf Luzaj Exhibition Space & Atrium',
+                title: 'Isuf Luzaj Exhibition Gallery & Lobby',
                 image: baseAsset('/projects/luzaj-tower/renders/render2.webp'),
-                caption: 'Cultural exhibition gallery dedicated to the artistic and intellectual legacy of Isuf Luzaj.'
+                caption: 'Ground-floor gallery and atrium dedicated to local literary and cultural exhibitions.'
             },
             {
-                title: 'Primary Towers Elevation & Entrance',
+                title: 'Main Tower Elevation & Entrance',
                 image: baseAsset('/projects/luzaj-tower/renders/render1.webp'),
-                caption: 'Sculpted bronze and glass facade with integrated dynamic solar shading.'
+                caption: 'Bronze and glass exterior elevation featuring integrated solar fins.'
             },
             {
-                title: 'Mixed-Use Tower Geometry & Facade Details',
+                title: 'Tower Facade & Window Assembly',
                 image: baseAsset('/projects/luzaj-tower/renders/render3.webp'),
-                caption: 'High-performance curtain wall system framing coastal mountain vistas.'
+                caption: 'High-performance window system engineered for coastal climate durability.'
             },
             {
-                title: 'Public Plaza & Pedestrian Circulation',
+                title: 'Pedestrian Plaza & Courtyard',
                 image: baseAsset('/projects/luzaj-tower/renders/render4.webp'),
-                caption: 'Landscaped public square integrating outdoor exhibition areas and cafe terraces.'
+                caption: 'Landscaped public square providing pedestrian connection to the waterfront.'
             },
             {
-                title: 'Panoramic Coastal View & Ambient Illumination',
+                title: 'Night Elevation & Facade Lighting',
                 image: baseAsset('/projects/luzaj-tower/renders/render5.webp'),
-                caption: 'Nighttime visual highlighting architectural volume and facade illumination.'
+                caption: 'Evening perspective showing subtle exterior lighting integrated along structural reveals.'
             }
         ]
     },
     {
         id: 'the-egg',
         title: 'The Egg',
-        subtitle: 'Mixed-Use Complex, Duplexes & Penthouses',
-        status: 'Ongoing / Permitting & Foundation',
-        typology: 'Mixed-Use Architectural Complex',
+        subtitle: 'Mixed-Use Elliptical Complex & Duplex Penthouses',
+        status: 'Permitting & Foundation Phase',
+        typology: 'Mixed-Use Residential & Commercial',
         location: 'Tirana, Albania',
         coordinates: '41.330225, 19.792150',
-        locationDescription: 'Iconic mixed-use landmark in Tirana combining duplex residences, sky penthouses, and commercial retail spaces.',
+        locationDescription: 'Landmark residential and commercial building situated in central Tirana.',
         year: '2025 – Present',
         area: '18,500 m²',
-        materials: ['Sculpted Glass Facade', 'Duplex Sky Penthouses', 'Brushed Bronze Panels', 'Natural Polish Concrete', 'Glulam Timber Atrium'],
+        materials: ['Curved Double-Glazed Facade', 'Brushed Metal Cladding', 'Polished Concrete Flooring', 'Timber Slatted Ceiling'],
         heroImage: baseAsset('/projects/the-egg/renders/render1.webp'),
-        concept: 'An iconic elliptical mixed-use complex integrating luxury duplex residences, executive sky penthouses, premier commercial spaces, and a public cultural atrium.',
-        narrative: 'The Egg is a flagship mixed-use landmark development. Sculpted around a central elliptical atrium, the building seamlessly integrates high-end duplex apartments and executive penthouses on upper levels with vibrant retail, dining, and commercial spaces below.',
+        concept: 'An elliptical floor plan designed around a sunlit interior atrium with ground-floor commercial space and upper duplex residences.',
+        narrative: 'The Egg responds to Tirana\'s urban density with a continuous curved perimeter wall that softens the building massing. Lower levels accommodate street-facing retail and commercial office spaces, leading up to duplex apartments and sky penthouses with private green terraces.',
         renders: [
             {
-                title: 'Exterior Elliptical Complex Render',
+                title: 'Exterior Perspective & Elliptical Form',
                 image: baseAsset('/projects/the-egg/renders/render1.webp'),
-                caption: 'Primary ovoid architectural shell framing multi-level residential & commercial terraces.'
+                caption: 'Curved facade profile framing multi-level residential terraces.'
             },
             {
-                title: 'Duplex & Executive Penthouse Elevation',
+                title: 'Upper Level Duplex & Penthouse Balconies',
                 image: baseAsset('/projects/the-egg/renders/render2.webp'),
-                caption: 'Upper-level penthouse glazing with panoramic city views and private sky gardens.'
+                caption: 'Penthouse floor-to-ceiling glazing opening onto outdoor garden terraces.'
             },
             {
-                title: 'Central Commercial Atrium',
+                title: 'Commercial Atrium & Central Concourse',
                 image: baseAsset('/projects/the-egg/renders/render3.webp'),
-                caption: 'Multi-story interior atrium connecting commercial retail, dining, and main lobbies.'
+                caption: 'Multi-story interior atrium bringing natural daylight into ground-floor retail.'
             },
             {
-                title: 'Residential Entrance & Pedestrian Plaza',
+                title: 'Residential Entrance & Public Approach',
                 image: baseAsset('/projects/the-egg/renders/render4.webp'),
-                caption: 'Landscaped public plaza leading to private residential and penthouse lobbies.'
+                caption: 'Pedestrian entryway separating commercial access from residential lobbies.'
             },
             {
-                title: 'Facade Geometry & Ambient Illumination',
+                title: 'Evening Exterior & Facade Detail',
                 image: baseAsset('/projects/the-egg/renders/render5.webp'),
-                caption: 'Nighttime exterior rendering highlighting warm architectural facade lighting.'
+                caption: 'Nighttime view displaying soft interior ambient lighting through the glass envelope.'
             }
         ]
     }
