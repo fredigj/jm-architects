@@ -95,9 +95,14 @@ export default function SelectedWork() {
             setTimeout(() => {
                 const targetCard = cardRefs.current[id];
                 if (targetCard) {
-                    targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    if (window.innerWidth < 768) {
+                        const topPos = targetCard.getBoundingClientRect().top + window.scrollY - 24;
+                        window.scrollTo({ top: topPos, behavior: 'smooth' });
+                    } else {
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
                 }
-            }, 300);
+            }, 200);
         }
     };
 
