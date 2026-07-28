@@ -1,5 +1,8 @@
 import { motion } from 'motion/react';
 import { ArrowDownRight, ArrowRight } from '@phosphor-icons/react';
+import { useLanguage } from '../context/LanguageContext';
+import { translations } from '../i18n/translations';
+import AnimatedText from './AnimatedText';
 
 const baseAsset = (path: string) => {
     if (path.startsWith('http')) return path;
@@ -8,6 +11,9 @@ const baseAsset = (path: string) => {
 };
 
 export default function Hero() {
+    const { language } = useLanguage();
+    const t = translations[language].hero;
+
     const fadeInUp = {
         hidden: { opacity: 0, y: 30 },
         visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] as const } }
@@ -28,7 +34,7 @@ export default function Hero() {
                     variants={fadeInUp}
                     className="text-3xl sm:text-5xl lg:text-[4rem] tracking-tighter leading-[1.08] sm:leading-[1.05] mb-6 sm:mb-8 font-medium text-foreground"
                 >
-                    Architectural design<br />& interior execution.
+                    <AnimatedText>{t.title}</AnimatedText>
                 </motion.h1>
                 <motion.p
                     initial="hidden"
@@ -37,7 +43,7 @@ export default function Hero() {
                     variants={fadeInUp}
                     className="text-subtle text-base sm:text-lg max-w-[42ch] mb-8 sm:mb-12 leading-relaxed font-light"
                 >
-                    From site master planning and municipal permitting to interior execution. We design and deliver refined contemporary architecture across Albania and the region.
+                    <AnimatedText>{t.subtitle}</AnimatedText>
                 </motion.p>
                 <motion.div
                     initial={{ opacity: 0 }}
@@ -51,7 +57,9 @@ export default function Hero() {
                         whileTap={{ scale: 0.95 }}
                         className="bg-foreground text-background px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium transition-colors hover:bg-subtle inline-flex items-center gap-2 cursor-pointer"
                     >
-                        View Projects <ArrowRight size={16} />
+                        <AnimatedText className="inline-flex items-center gap-2">
+                            <span>{t.viewProjects}</span> <ArrowRight size={16} />
+                        </AnimatedText>
                     </motion.a>
                     <motion.a
                         href="#methodology"
@@ -59,7 +67,9 @@ export default function Hero() {
                         whileTap={{ scale: 0.95 }}
                         className="border border-border text-foreground px-5 sm:px-6 py-3 text-xs sm:text-sm font-medium transition-colors hover:bg-border/40 inline-flex items-center gap-2 cursor-pointer"
                     >
-                        Studio Process <ArrowDownRight size={16} />
+                        <AnimatedText className="inline-flex items-center gap-2">
+                            <span>{t.studioProcess}</span> <ArrowDownRight size={16} />
+                        </AnimatedText>
                     </motion.a>
                 </motion.div>
             </div>
@@ -79,3 +89,5 @@ export default function Hero() {
         </section>
     );
 }
+
+

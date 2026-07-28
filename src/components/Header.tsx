@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sun, MoonStars, List, X } from '@phosphor-icons/react';
+import LanguageToggle from './LanguageToggle';
+import { useLanguage } from '../context/LanguageContext';
+import { translations } from '../i18n/translations';
+import AnimatedText from './AnimatedText';
 
 const baseAsset = (path: string) => {
     if (path.startsWith('http')) return path;
@@ -11,6 +15,8 @@ const baseAsset = (path: string) => {
 export default function Header() {
     const [theme, setTheme] = useState<'dark' | 'light'>('dark');
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const { language } = useLanguage();
+    const t = translations[language].header;
 
     // Initialize theme on mount (default to dark)
     useEffect(() => {
@@ -56,13 +62,16 @@ export default function Header() {
                 />
             </a>
 
-            <div className="flex items-center gap-4 sm:gap-8 ml-auto">
+            <div className="flex items-center gap-3 sm:gap-6 ml-auto">
                 {/* Desktop Navigation Links */}
                 <nav className="hidden md:flex gap-8 text-sm text-subtle font-medium">
-                    <a href="#work" className="hover:text-foreground transition-colors">Selected Work</a>
-                    <a href="#methodology" className="hover:text-foreground transition-colors">Methodology</a>
-                    <a href="#expertise" className="hover:text-foreground transition-colors">Expertise</a>
+                    <a href="#work" className="hover:text-foreground transition-colors"><AnimatedText>{t.selectedWork}</AnimatedText></a>
+                    <a href="#methodology" className="hover:text-foreground transition-colors"><AnimatedText>{t.methodology}</AnimatedText></a>
+                    <a href="#expertise" className="hover:text-foreground transition-colors"><AnimatedText>{t.expertise}</AnimatedText></a>
                 </nav>
+
+                {/* Translation Language Switcher */}
+                <LanguageToggle />
 
                 {/* Dark / Light Theme Toggle Button */}
                 <button
@@ -109,21 +118,21 @@ export default function Header() {
                             onClick={() => setMobileMenuOpen(false)}
                             className="text-base font-medium py-2 border-b border-border/50 text-foreground hover:text-subtle transition-colors"
                         >
-                            Selected Work
+                            <AnimatedText>{t.selectedWork}</AnimatedText>
                         </a>
                         <a
                             href="#methodology"
                             onClick={() => setMobileMenuOpen(false)}
                             className="text-base font-medium py-2 border-b border-border/50 text-foreground hover:text-subtle transition-colors"
                         >
-                            Methodology
+                            <AnimatedText>{t.methodology}</AnimatedText>
                         </a>
                         <a
                             href="#expertise"
                             onClick={() => setMobileMenuOpen(false)}
                             className="text-base font-medium py-2 text-foreground hover:text-subtle transition-colors"
                         >
-                            Expertise
+                            <AnimatedText>{t.expertise}</AnimatedText>
                         </a>
                     </motion.div>
                 )}
@@ -131,3 +140,5 @@ export default function Header() {
         </motion.header>
     );
 }
+
+

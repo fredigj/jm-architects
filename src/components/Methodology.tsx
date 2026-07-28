@@ -1,55 +1,14 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Compass, Stack, CheckCircle } from '@phosphor-icons/react';
-
-interface ProcessStep {
-    number: string;
-    title: string;
-    subtitle: string;
-    description: string;
-    metrics: string;
-}
-
-const PROCESS_STEPS: ProcessStep[] = [
-    {
-        number: '01',
-        title: 'Site & Climate Analysis',
-        subtitle: 'Topography & Orientation',
-        description: 'Before drawing, we analyze site topography, solar angles, and local wind patterns to optimize natural lighting, shadow comfort, and energy efficiency.',
-        metrics: 'Passive Solar & Solar Shading'
-    },
-    {
-        number: '02',
-        title: '3D Spatial Modeling',
-        subtitle: 'BIM & Structural Coordination',
-        description: 'Using 3D parametric software, we develop detailed spatial models to evaluate layout flow, structural grid efficiency, and daylighting throughout the year.',
-        metrics: 'Fully Coordinated BIM Model'
-    },
-    {
-        number: '03',
-        title: 'Engineering & Permitting',
-        subtitle: 'Eurocode & Technical Clearances',
-        description: 'We compile comprehensive construction dossier packages, structural seismic calculations, and secure municipal building permits with local authorities.',
-        metrics: 'Full Municipal Approval'
-    },
-    {
-        number: '04',
-        title: 'Material Sourcing & Mock-ups',
-        subtitle: 'Sampling & Quality Inspection',
-        description: 'We work directly with stone quarries, timber mills, and metal fabricators. Physical mock-ups and material samples are reviewed to verify texture, tone, and joinery quality.',
-        metrics: 'Verified Material Sourcing'
-    },
-    {
-        number: '05',
-        title: 'Construction Oversight',
-        subtitle: 'Site Coordination & Management',
-        description: 'Our team maintains active on-site supervision throughout construction—guiding concrete formwork, exterior curtain wall installation, and interior joinery fit-outs.',
-        metrics: 'Direct Site Supervision'
-    }
-];
+import { useLanguage } from '../context/LanguageContext';
+import { translations } from '../i18n/translations';
 
 export default function Methodology() {
     const [activeStep, setActiveStep] = useState<number>(0);
+    const { language } = useLanguage();
+    const t = translations[language].methodology;
+    const processSteps = t.steps;
 
     const fadeInUp = {
         hidden: { opacity: 0, y: 30 },
@@ -69,30 +28,30 @@ export default function Methodology() {
                 >
                     <div>
                         <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-subtle mb-2">
-                            <Compass size={16} /> Studio Philosophy
+                            <Compass size={16} /> {t.philosophy}
                         </div>
-                        <h2 className="text-3xl lg:text-4xl tracking-tight font-medium mb-3">Architectural Methodology</h2>
+                        <h2 className="text-3xl lg:text-4xl tracking-tight font-medium mb-3">{t.title}</h2>
                         <p className="text-subtle max-w-[55ch] font-light text-sm leading-relaxed">
-                            A structured 5-phase process bridging initial architectural concept with technical precision and on-site delivery.
+                            {t.subtitle}
                         </p>
                     </div>
 
                     {/* Studio Metrics Bar */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-border/20 p-4 sm:p-5 border border-border">
                         <div className="border-r border-border/60 pr-3 sm:pr-4">
-                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Total Area</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">{t.totalArea}</span>
                             <span className="text-base sm:text-lg font-medium tracking-tight">35,300 m²</span>
                         </div>
                         <div className="sm:border-r border-border/60 pr-3 sm:pr-4">
-                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Locations</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">{t.locations}</span>
                             <span className="text-base sm:text-lg font-medium tracking-tight">Tirana & Vlorë</span>
                         </div>
                         <div className="border-r border-border/60 pr-3 sm:pr-4 border-t sm:border-t-0 pt-3 sm:pt-0">
-                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Compliance</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">{t.compliance}</span>
                             <span className="text-base sm:text-lg font-medium tracking-tight">Eurocode Standard</span>
                         </div>
                         <div className="border-t sm:border-t-0 pt-3 sm:pt-0">
-                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">Service</span>
+                            <span className="text-[9px] sm:text-[10px] font-mono uppercase text-subtle tracking-wider block">{t.service}</span>
                             <span className="text-base sm:text-lg font-medium tracking-tight">Full Project Oversight</span>
                         </div>
                     </div>
@@ -102,7 +61,7 @@ export default function Methodology() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                     {/* Left: Step Selection List */}
                     <div className="lg:col-span-5 space-y-3">
-                        {PROCESS_STEPS.map((step, idx) => {
+                        {processSteps.map((step, idx) => {
                             const isActive = activeStep === idx;
 
                             return (
@@ -128,7 +87,7 @@ export default function Methodology() {
                                     </div>
                                     <div className={`text-xs font-mono px-2 py-0.5 border ${isActive ? 'border-background/40 text-background' : 'border-border text-subtle'
                                         }`}>
-                                        Phase {step.number}
+                                        {t.phase} {step.number}
                                     </div>
                                 </motion.div>
                             );
@@ -138,7 +97,7 @@ export default function Methodology() {
                     {/* Right: Active Phase Detailed Showcase Panel */}
                     <div className="lg:col-span-7 bg-border/10 border border-border p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden">
                         <div className="absolute top-0 right-0 p-8 text-8xl font-mono opacity-5 font-bold select-none pointer-events-none">
-                            {PROCESS_STEPS[activeStep].number}
+                            {processSteps[activeStep].number}
                         </div>
 
                         <AnimatePresence mode="wait">
@@ -152,25 +111,25 @@ export default function Methodology() {
                             >
                                 <div>
                                     <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-subtle mb-3">
-                                        <Stack size={16} /> Phase {PROCESS_STEPS[activeStep].number} Specification
+                                        <Stack size={16} /> {t.phase} {processSteps[activeStep].number} {t.specification}
                                     </div>
                                     <h3 className="text-2xl lg:text-3xl font-medium tracking-tight mb-2">
-                                        {PROCESS_STEPS[activeStep].title}
+                                        {processSteps[activeStep].title}
                                     </h3>
-                                    <p className="text-sm font-mono text-subtle">{PROCESS_STEPS[activeStep].subtitle}</p>
+                                    <p className="text-sm font-mono text-subtle">{processSteps[activeStep].subtitle}</p>
                                 </div>
 
                                 <p className="text-subtle text-sm sm:text-base font-light leading-relaxed max-w-[55ch]">
-                                    {PROCESS_STEPS[activeStep].description}
+                                    {processSteps[activeStep].description}
                                 </p>
 
                                 <div className="pt-6 border-t border-border flex items-center justify-between">
                                     <div className="flex items-center gap-2 text-xs font-medium text-foreground">
                                         <CheckCircle size={18} className="text-foreground" />
-                                        <span>{PROCESS_STEPS[activeStep].metrics}</span>
+                                        <span>{processSteps[activeStep].metrics}</span>
                                     </div>
                                     <span className="text-xs font-mono text-subtle uppercase tracking-widest">
-                                        Phase {activeStep + 1} of 5
+                                        {t.phase} {activeStep + 1} {t.phaseOf} 5
                                     </span>
                                 </div>
                             </motion.div>
@@ -181,3 +140,4 @@ export default function Methodology() {
         </section>
     );
 }
+
